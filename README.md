@@ -42,6 +42,30 @@ Ouvrez ensuite **http://127.0.0.1:8787/** dans votre navigateur. L'interface aff
 
 Sous Windows, vous pouvez aussi double-cliquer sur `start-demo.cmd` : il compile le projet et ouvre cette adresse dans le navigateur.
 
+Pour relancer tous les tests sous Windows, exécutez `run-tests.cmd` depuis PowerShell ou double-cliquez sur le fichier.
+
+## Publication sur GitHub
+
+Le dépôt distant cible est [BRIKIAchraf/Kademlia-DHT](https://github.com/BRIKIAchraf/Kademlia-DHT). Depuis PowerShell, exécutez :
+
+```powershell
+cd D:\kademlia-dht
+.\push-github.cmd
+```
+
+Le script ajoute `origin` seulement s'il manque, vérifie que la branche est `main` et que le répertoire est propre, puis lance `git push -u origin main`. Il refuse de remplacer un autre remote. Git peut demander une authentification GitHub lors du premier push.
+
+Commandes équivalentes à exécuter manuellement si `origin` n'existe pas :
+
+```powershell
+cd D:\kademlia-dht
+git remote add origin https://github.com/BRIKIAchraf/Kademlia-DHT.git
+git remote -v
+git push -u origin main
+```
+
+Pour les changements suivants, examinez `git status`, sélectionnez les fichiers voulus avec `git add`, créez un commit avec `git commit -m "Description du changement"`, puis exécutez `git push`.
+
 ## Configuration
 
 `k` désigne à la fois le nombre de bits des ID, la capacité d'un bucket et le nombre cible de réplicas, conformément à la simplification du sujet. `t` est en secondes ; `rpc_timeout` en millisecondes. `alpha` est le nombre maximum de RPC simultanés pendant une recherche. Un `id` explicite peut être fourni dans la carte de configuration pour les tests. Les ID aléatoires utilisent `crypto:strong_rand_bytes/1` ; la détection de collision est locale et un petit espace d'ID peut encore produire un doublon.
