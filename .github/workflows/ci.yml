@@ -1,0 +1,14 @@
+name: Erlang CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: erlef/setup-beam@v1
+        with:
+          otp-version: '27.3'
+          rebar3-version: '3.24.0'
+      - run: rebar3 compile
+      - run: rebar3 eunit
+      - run: rebar3 ct

@@ -1,0 +1,4 @@
+failed_replicas,replica_target,successes,trials,lookup_mean_us
+1,5,10,10,102.1
+2,5,10,10,71.4
+4,5,10,10,108820.1

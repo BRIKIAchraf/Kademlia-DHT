@@ -1,0 +1,7 @@
+{application, kademlia,
+ [{description, "Educational Erlang Kademlia DHT"},
+  {vsn, "1.0.0"},
+  {modules, [kademlia,kad_config,kad_distance,kad_routing,kad_rpc,kad_lookup,kad_node]},
+  {registered, []},
+  {applications, [kernel,stdlib,crypto]}]}.
+
