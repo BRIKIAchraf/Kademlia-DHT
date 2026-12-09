@@ -29,6 +29,19 @@ kademlia:get(D, 120).
 
 `put/3` renvoie `{ok, N}`, le nombre de confirmations, qui peut être inférieur à `k` si le réseau est plus petit ou si des pairs tombent en panne. Les clés sont des entiers compris entre `0` et `2^k-1`. Les valeurs sont des termes Erlang. `get/2` renvoie `{error, not_found}` si aucun pair joignable ne possède la clé.
 
+## Interface visuelle locale
+
+Depuis la racine du projet, lancez :
+
+```sh
+rebar3 compile
+erl -noshell -pa _build/default/lib/kademlia/ebin -s kad_demo start
+```
+
+Ouvrez ensuite **http://127.0.0.1:8787/** dans votre navigateur. L'interface affiche six pairs de démonstration, cinq réplicas pour la clé 10, les buckets, et des boutons pour ajouter un pair, enregistrer une valeur, effectuer FIND_VALUE et arrêter un pair. Le serveur HTTP écoute uniquement sur l'ordinateur local.
+
+Sous Windows, vous pouvez aussi double-cliquer sur `start-demo.cmd` : il compile le projet et ouvre cette adresse dans le navigateur.
+
 ## Configuration
 
 `k` désigne à la fois le nombre de bits des ID, la capacité d'un bucket et le nombre cible de réplicas, conformément à la simplification du sujet. `t` est en secondes ; `rpc_timeout` en millisecondes. `alpha` est le nombre maximum de RPC simultanés pendant une recherche. Un `id` explicite peut être fourni dans la carte de configuration pour les tests. Les ID aléatoires utilisent `crypto:strong_rand_bytes/1` ; la détection de collision est locale et un petit espace d'ID peut encore produire un doublon.
