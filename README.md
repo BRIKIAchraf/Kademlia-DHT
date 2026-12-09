@@ -55,6 +55,8 @@ cd D:\kademlia-dht
 
 Le script ajoute `origin` seulement s'il manque, vérifie que la branche est `main` et que le répertoire est propre, puis lance `git push -u origin main`. Il refuse de remplacer un autre remote. Git peut demander une authentification GitHub lors du premier push.
 
+Pour vérifier la configuration sans publier : `.\push-github.cmd --check`.
+
 Commandes équivalentes à exécuter manuellement si `origin` n'existe pas :
 
 ```powershell

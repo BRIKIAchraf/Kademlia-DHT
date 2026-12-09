@@ -39,6 +39,12 @@ if defined DIRTY (
   exit /b 1
 )
 
+if /I "%~1"=="--check" (
+  echo Depot pret pour le push. Aucun fichier n'a ete envoye a GitHub.
+  git remote -v
+  exit /b 0
+)
+
 git push -u origin main
 if errorlevel 1 (
   echo Push echoue. Verifiez votre connexion et l'authentification GitHub.
